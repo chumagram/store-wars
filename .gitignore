@@ -1,0 +1,8 @@
+node_modules
+production.env
+development.env
+package-lock.json
+.env
+
+# Credentials / service accounts (never commit)
+src/data/*firebase-adminsdk*.json

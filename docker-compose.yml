@@ -1,0 +1,28 @@
+services:
+  mongo:
+    image: mongo:6
+    volumes:
+      - storewars-mongo-data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "mongodb://localhost:27017/admin", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      # Importante: dentro de Docker NO es "localhost"; se usa el hostname del servicio "mongo".
+      MONGODB_URI: mongodb://mongo:27017/storewars
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  storewars-mongo-data:

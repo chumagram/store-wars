@@ -1,0 +1,10 @@
+node_modules
+logs
+.git
+.gitignore
+.env
+development.env
+production.env
+docs
+npm-debug.log*
+
