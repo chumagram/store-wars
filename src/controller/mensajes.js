@@ -7,9 +7,10 @@ class ControladorMensajes {
     this.serviceMensajes = new ServiceMensajes()
   }
 
-  mostrarChat = (req, res) => {
+  mostrarChat = async (req, res) => {
     try {
-      res.render('pages/chat',{});
+      const mensajes = await this.serviceMensajes.obtenerMensajes()
+      res.json(mensajes)
     } catch (error) {
       logs.showError('error en mostrarChat', error)
     }
@@ -40,7 +41,7 @@ class ControladorMensajes {
     try {
       let email = req.params.email
       let mensajes = await this.serviceMensajes.obtenerMensaje(email)
-      res.render('pages/chatEmail', {msjsAuthor: JSON.stringify(mensajes)})
+      res.json(mensajes)
     } catch (error) {
       logs.showError('error en obtenerMjsAuthor', error)
     }

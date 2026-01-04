@@ -1,4 +1,4 @@
-## Docker: levantar Mongo + App
+## Docker: levantar Mongo + App + Web
 
 > Recomendado: `docker compose` (1 comando). Abajo dejo también la versión “manual” a modo educativo.
 
@@ -28,6 +28,9 @@ Notas:
 - Mongo persiste en el volumen `storewars-mongo-data` definido en `docker-compose.yml`.
 - El backend escribe logs en `./logs` dentro del contenedor (se crea en el `Dockerfile`).
 - Dentro de Docker, `MONGODB_URI` NO debe ser `localhost`; en compose se usa el hostname del servicio: `mongodb://mongo:27017/storewars`.
+- Frontend React (nginx): `http://localhost:3000/`
+- Swagger proxied por nginx: `http://localhost:3000/docs`
+- Spec proxied: `http://localhost:3000/openapi.json`
 
 ---
 

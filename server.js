@@ -13,11 +13,14 @@ const RouterMensajes = require('./src/route/mensajes')
 const RouterCarritos = require('./src/route/carritos')
 const RouterUsuarios = require('./src/route/usuarios')
 const RouterOrdenes = require('./src/route/ordenes')
+const RouterConfig = require('./src/route/config')
 
 const ControllerInicio = require('./src/controller/inicio')
 const {error404} = require ('./src/controller/errores')
 const {initServer} = require('./src/service/initServer')
 const configSession = require('./src/config/session')
+const swaggerUi = require('swagger-ui-express')
+const swaggerSpec = require('./src/config/swagger')
 
 //* Middlewares
 const app = express();
@@ -25,10 +28,9 @@ app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 app.use(compression());
 
-//* Configurar EJS
+//* Servir archivos publicos legados
 const publicPath = path.resolve(__dirname, "./public");
 app.use(express.static(publicPath));
-app.set('view engine', 'ejs');
 
 //* Inicializar controladores
 const inicio = new ControllerInicio()
@@ -37,6 +39,10 @@ const inicio = new ControllerInicio()
 app.use(session(configSession));
 app.use(passport.initialize());
 app.use(passport.session());
+
+//* Swagger UI / Spec (API docs)
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.get('/openapi.json', (req, res) => res.json(swaggerSpec));
 
 //* Configurar http server apra socket io
 const httpServer = new HttpServer(app); 
@@ -48,6 +54,7 @@ const routerMensajes = new RouterMensajes()
 const routerCarritos = new RouterCarritos()
 const routerUsuarios = new RouterUsuarios()
 const routerOrdenes = new RouterOrdenes()
+const routerConfig = new RouterConfig()
 
 const LocalStrategy = require('passport-local').Strategy
 const {validatePass} = require('./src/utils/passValidator')
@@ -109,6 +116,7 @@ app.use('/chat', routerMensajes.start())
 app.use('/carritos', routerCarritos.start())
 app.use('/usuarios', routerUsuarios.start())
 app.use('/ordenes', routerOrdenes.start())
+app.use('/api/config', routerConfig.start())
 
 //* Websocket
 io.on('connection', socket => routerMensajes.socketChat(socket, io));

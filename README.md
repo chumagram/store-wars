@@ -1,10 +1,6 @@
-# Curso Backend - MERN Stack: Proyecto Final
+# STORE WARS
 ## E-commerce project
-### *Estudiante:* Gonzalo Leonel Gramajo
-
-**COMISIÓN:** 30945
-
-**NOMBRE DEL PROYECTO:** Store Wars.
+### *Desarrollador:* Ing. Gonzalo Leonel Gramajo
 
 **TEMÁTICA:** Tienda online de venta de productos referidos a Star Wars y su universo cinematográfico.
 
@@ -29,7 +25,7 @@ servidor.
 y con cada orden de compra generada.
 
 ### Implementación de Frontend
-No se implementará Frontend, salvo en las situaciones donde sea necesario para realizar las pruebas. Este frontend de pruebas esta implementado mediante ejs para:
+El frontend esta netamente realizado en React para:
 - El **chat**, ya que se necesita comprobar el funcionamiento del socket.
 - El **ingreso al sistema**, ya que se debe comprobarl el correcto inicio de sesión con passport.
 - La **vista de configuración** del servidor.
@@ -42,8 +38,14 @@ No se implementará Frontend, salvo en las situaciones donde sea necesario para 
 - Bcrypt
 - Socket.io
 - Dotenv
-- Ejs
+- React.js
 - Nodemailer
+- Swagger UI / OpenAPI
+
+### API Docs (Swagger)
+- UI interactiva: `GET /docs`
+- Spec JSON: `GET /openapi.json`
+- Disponible tanto en local como via Docker Compose en el puerto 8080.
 
 ### Descripciones específicas
 
@@ -87,3 +89,15 @@ No se implementará Frontend, salvo en las situaciones donde sea necesario para 
 **ARCHIVO DE CONFIGURACIÓN** -> Se dispone de un archivo de configuración externo con opciones para desarrollo y otras para producción, que son visualizadas a través de la vista `/config`. Como parámetros de configuración esta el puerto de escucha del servidor, la url de la base de datos, el mail que recibirá notificaciones del backend, tiempo de expiración de sesión y los que sea necesario incluir.
 
 **CANAL DE CHAT** -> Se cuenta con un canal de chat general donde el usuario enviará los mensajes en la ruta `/chat` y en `/chat/:email` puede ver sólo los suyos. Se utiliza la colección mensajes en MongoDB. La tecnología de comunicación es Websockets. El servidor implementa una vista, utilizando ejs, para visualizar todos los mensajes y poder responder individualmente a ellos, eligiendo el email de respuesta.
+
+### Ejemplo de archivo .env
+Colocar un archivo .env en la raiz del proyecto antes de ejecutar ```docker compose up --build```
+Este archiv odebe ser del tipo:
+```
+MONGODB_URI=mongodb://127.0.0.1:27017/storewars
+SESSION_TIME=600000
+PORT=8080
+GMAIL_MAIL=tu_correo_electronico@gmail.com
+GMAIL_PASS=tu_app_password
+
+```

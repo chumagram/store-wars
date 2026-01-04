@@ -1,12 +1,12 @@
-const malditoDotenv = require('../../conf-dotenv')
+const dotenv = require('../../conf-dotenv')
 
 module.exports = {
-    NODE_ENV: malditoDotenv.NODE_ENV,
-    HOST: malditoDotenv.HOST,
-    PORT: malditoDotenv.PORT,
-    MONGODB_URI: malditoDotenv.MONGODB_URI,
-    SESSION_TIME: malditoDotenv.SESSION_TIME,
-    TIPO_PERSISTENCIA: malditoDotenv.TIPO_PERSISTENCIA,
-    GMAIL_MAIL: malditoDotenv.GMAIL_MAIL,
-    GMAIL_PASS: malditoDotenv.GMAIL_PASS
+    NODE_ENV: dotenv.NODE_ENV,
+    HOST: dotenv.HOST,
+    PORT: dotenv.PORT,
+    MONGODB_URI: dotenv.MONGODB_URI,
+    SESSION_TIME: dotenv.SESSION_TIME,
+    TIPO_PERSISTENCIA: dotenv.TIPO_PERSISTENCIA,
+    GMAIL_MAIL: dotenv.GMAIL_MAIL,
+    GMAIL_PASS: dotenv.GMAIL_PASS
 }

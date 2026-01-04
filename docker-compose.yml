@@ -4,11 +4,6 @@ services:
     volumes:
       - storewars-mongo-data:/data/db
       - ./mongo-init:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "mongodb://localhost:27017/admin", "--eval", "db.runCommand({ ping: 1 }).ok"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   app:
     build: .
@@ -21,7 +16,16 @@ services:
       - "8080:8080"
     depends_on:
       mongo:
-        condition: service_healthy
+        condition: service_started
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      app:
+        condition: service_started
     restart: unless-stopped
 
 volumes:

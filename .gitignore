@@ -3,6 +3,7 @@ production.env
 development.env
 package-lock.json
 .env
+frontend/dist
 
 # Credentials / service accounts (never commit)
 src/data/*firebase-adminsdk*.json
